@@ -1,0 +1,906 @@
+{
+  "19.56994.1-arm64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 1,
+        "sendUmberFinch": 2,
+        "umber-finch-3": 1,
+        "umber-finch.bin": 2,
+        "umberFinchAsk": 1
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 11927,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9094829,
+        "declared_integrity": true,
+        "landmarks": {
+          "sendUmberFinch": 8747883,
+          "utilityProcess.fork": 2106863,
+          "worker forked": 2354014
+        },
+        "offset": 37477758,
+        "path": ".vite/build/index.chunk-kpcirbdp.js",
+        "sha256": "96a43a9c5b1493ae48d1ab0726d3d03fdb65dfd07481d2e49e9158cadd3536c1"
+      },
+      "resource": {
+        "archive": "app/resources/app.asar",
+        "bytes": 254789,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 130167279,
+        "path": "resources/umber-finch.bin",
+        "sha256": "2cc5e41c52ae2337075a7d28574760d62bd96520db93f35fa37d55c605c0d2f1"
+      },
+      "sender": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9696,
+        "conditional_write": true,
+        "declared_integrity": true,
+        "input_counter_shape": true,
+        "landmarks": {
+          ".ok&&": 9452,
+          "5e3": 4631,
+          "a:1": 8458,
+          "a:2": 9385,
+          "device_check_token": 8226,
+          "getAllDisplays": 2177,
+          "getAllWebContents": 2775,
+          "getGPUInfo": 974,
+          "getPreferredSystemLanguages": 2535,
+          "getPrimaryDisplay": 2376,
+          "getSystemLocale": 2465,
+          "getSystemVersion": 1616,
+          "input-event": 4976,
+          "isOnBatteryPower": 2675,
+          "isWindowsTokenElevated": 2931,
+          "k?.()": 9462,
+          "net.fetch": 8161,
+          "rawKeyDown": 4638,
+          "sendUmberFinch": 9603,
+          "slice(0,8)": 2194,
+          "statfs": 3019,
+          "timeZone": 2642,
+          "totalmem": 1945,
+          "umber-finch-3": 3855,
+          "umberFinchNow": 4939,
+          "umberFinchStep": 6437,
+          "w.store.a": 4009,
+          "w.store=": 4158
+        },
+        "offset": 23671549,
+        "path": ".vite/build/index.chunk-ck6djmjl.js",
+        "sha256": "dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 282063,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 266924,
+          "gatt.connect": 266405
+        },
+        "offset": 54264948,
+        "path": ".vite/build/mainView.js",
+        "sha256": "0faa35d8602fc081ea5119d304cb2cd87381667d7b2bc1a4086bbfa7ae5475f3"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 66362982,
+        "path": "assets/v1/ce8f0d266-Bcq9xmTX.js",
+        "sha256": "51ff477c9601dce5ed0a75c7dfa3315ffae3ff368ced08598e5d458525b3c762"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1186557,
+        "declared_integrity": true,
+        "landmarks": {
+          "WebAssembly": 477827,
+          "umberFinch": 553479,
+          "umberFinchAsk": 553479
+        },
+        "offset": 3626042,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "20e9325373eac561307953c8af830ad5f258aaf4cfa18f267ba5a3c6cbf6d000"
+      }
+    },
+    "native_machine": "0xaa64",
+    "native_names": {
+      "umberFinchAsk": 9755622,
+      "umberFinchNow": 9755681,
+      "umberFinchStep": 9755740
+    },
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 233023824,
+        "sha256": "a7bbf4d933df2a2d5968808fc390997b05abfea8e6944329e64dd772e26bd815"
+      },
+      "app/resources/app.asar": {
+        "bytes": 130422068,
+        "sha256": "e02285f5fec6c0e457e87834c82e185483268979203dd8616b471baffa3eeab5"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 12700496,
+        "sha256": "8660696bee256a9e43725c628343d1de6b73ddda9ccd75a3902ebd08da842c19"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 171517097,
+        "sha256": "8584c91e59d09e76b78954fe4a25f58aa0fd19e676df5b2764ec14dc56eb32f6"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 1578,
+      "app/resources/ion-dist.asar": 6497
+    }
+  },
+  "19.56994.1-x64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 1,
+        "sendUmberFinch": 2,
+        "umber-finch-3": 1,
+        "umber-finch.bin": 2,
+        "umberFinchAsk": 1
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 12341,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9094829,
+        "declared_integrity": true,
+        "landmarks": {
+          "sendUmberFinch": 8747883,
+          "utilityProcess.fork": 2106863,
+          "worker forked": 2354014
+        },
+        "offset": 37621026,
+        "path": ".vite/build/index.chunk-kpcirbdp.js",
+        "sha256": "96a43a9c5b1493ae48d1ab0726d3d03fdb65dfd07481d2e49e9158cadd3536c1"
+      },
+      "resource": {
+        "archive": "app/resources/app.asar",
+        "bytes": 254789,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 149988547,
+        "path": "resources/umber-finch.bin",
+        "sha256": "2cc5e41c52ae2337075a7d28574760d62bd96520db93f35fa37d55c605c0d2f1"
+      },
+      "sender": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9696,
+        "conditional_write": true,
+        "declared_integrity": true,
+        "input_counter_shape": true,
+        "landmarks": {
+          ".ok&&": 9452,
+          "5e3": 4631,
+          "a:1": 8458,
+          "a:2": 9385,
+          "device_check_token": 8226,
+          "getAllDisplays": 2177,
+          "getAllWebContents": 2775,
+          "getGPUInfo": 974,
+          "getPreferredSystemLanguages": 2535,
+          "getPrimaryDisplay": 2376,
+          "getSystemLocale": 2465,
+          "getSystemVersion": 1616,
+          "input-event": 4976,
+          "isOnBatteryPower": 2675,
+          "isWindowsTokenElevated": 2931,
+          "k?.()": 9462,
+          "net.fetch": 8161,
+          "rawKeyDown": 4638,
+          "sendUmberFinch": 9603,
+          "slice(0,8)": 2194,
+          "statfs": 3019,
+          "timeZone": 2642,
+          "totalmem": 1945,
+          "umber-finch-3": 3855,
+          "umberFinchNow": 4939,
+          "umberFinchStep": 6437,
+          "w.store.a": 4009,
+          "w.store=": 4158
+        },
+        "offset": 23814817,
+        "path": ".vite/build/index.chunk-ck6djmjl.js",
+        "sha256": "dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 282063,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 266924,
+          "gatt.connect": 266405
+        },
+        "offset": 54408216,
+        "path": ".vite/build/mainView.js",
+        "sha256": "0faa35d8602fc081ea5119d304cb2cd87381667d7b2bc1a4086bbfa7ae5475f3"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 66362982,
+        "path": "assets/v1/ce8f0d266-Bcq9xmTX.js",
+        "sha256": "51ff477c9601dce5ed0a75c7dfa3315ffae3ff368ced08598e5d458525b3c762"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1186557,
+        "declared_integrity": true,
+        "landmarks": {
+          "WebAssembly": 477827,
+          "umberFinch": 553479,
+          "umberFinchAsk": 553479
+        },
+        "offset": 3769310,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "20e9325373eac561307953c8af830ad5f258aaf4cfa18f267ba5a3c6cbf6d000"
+      }
+    },
+    "native_machine": "0x8664",
+    "native_names": {
+      "umberFinchAsk": 11670802,
+      "umberFinchNow": 11670861,
+      "umberFinchStep": 11670920
+    },
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 251089232,
+        "sha256": "3383a519a11793d104b9fb9a2fdaf519dbf1f9f06e87dcf6f52a829078329236"
+      },
+      "app/resources/app.asar": {
+        "bytes": 150243336,
+        "sha256": "5b7dcb9855c227a423d7c5d255e4bd5d25aa8a9bc15b3307837b63a4c328d542"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 15237456,
+        "sha256": "0bdea901b9a27ff4dbb6afe5b76cd80c90e584ddc922c91d80e5b2ac09b73226"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 171517097,
+        "sha256": "cf1d3f961577952701e818d5e715c6e8609d8c7bec80b1ba6b53ec7ce57ebd14"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 2097,
+      "app/resources/ion-dist.asar": 6497
+    }
+  },
+  "20.3155.1-arm64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 1,
+        "sendUmberFinch": 2,
+        "umber-finch-3": 1,
+        "umber-finch.bin": 2,
+        "umberFinchAsk": 1
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 12215,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9277669,
+        "declared_integrity": true,
+        "landmarks": {
+          "sendUmberFinch": 8599148,
+          "utilityProcess.fork": 2133011,
+          "worker forked": 2384822
+        },
+        "offset": 18131613,
+        "path": ".vite/build/index.chunk-5xh687h2.js",
+        "sha256": "1372f07583c005bc5b3abc6c2767d94333f08db326355e0b86f7fdcae051bf5b"
+      },
+      "resource": {
+        "archive": "app/resources/app.asar",
+        "bytes": 255597,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 134239260,
+        "path": "resources/umber-finch.bin",
+        "sha256": "9f95cf5235891c154b92b2ab55afce0bc15e7ec924621aa1d5cce6fa2f3a3a08"
+      },
+      "sender": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9693,
+        "conditional_write": true,
+        "declared_integrity": true,
+        "input_counter_shape": true,
+        "landmarks": {
+          ".ok&&": 9454,
+          "5e3": 4633,
+          "a:1": 8460,
+          "a:2": 9387,
+          "device_check_token": 8228,
+          "getAllDisplays": 2177,
+          "getAllWebContents": 2775,
+          "getGPUInfo": 974,
+          "getPreferredSystemLanguages": 2535,
+          "getPrimaryDisplay": 2376,
+          "getSystemLocale": 2465,
+          "getSystemVersion": 1616,
+          "input-event": 4978,
+          "isOnBatteryPower": 2675,
+          "isWindowsTokenElevated": 2931,
+          "k?.()": 9464,
+          "net.fetch": 8163,
+          "rawKeyDown": 4640,
+          "sendUmberFinch": 9478,
+          "slice(0,8)": 2194,
+          "statfs": 3019,
+          "timeZone": 2642,
+          "totalmem": 1945,
+          "umber-finch-3": 3855,
+          "umberFinchNow": 4941,
+          "umberFinchStep": 6439,
+          "w.store.a": 4009,
+          "w.store=": 4158
+        },
+        "offset": 33270657,
+        "path": ".vite/build/index.chunk-e7pacadj.js",
+        "sha256": "4a598d83702f01b47cf7fa11a3fc5619ffd4e465781ae1d53335b6d0aa7d1c57"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 284419,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 269272,
+          "gatt.connect": 268752
+        },
+        "offset": 58035336,
+        "path": ".vite/build/mainView.js",
+        "sha256": "ba0178e812de93e1a34be09cd05d6f03c4cd8255720170e08c7268a6bfd49f83"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 78198424,
+        "path": "assets/v1/ce8f0d266-BzrzpPbR.js",
+        "sha256": "f90565e9773d051c34cdf72cdaefe1b6e9cb3028954c19c74a0aae617abc24f6"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1190261,
+        "declared_integrity": true,
+        "landmarks": {
+          "WebAssembly": 480841,
+          "umberFinch": 556493,
+          "umberFinchAsk": 556493
+        },
+        "offset": 3654007,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "1ba92123d0b7bf8386cd526c89682e0e6cb404ce570416c7da53d8f4365a1506"
+      }
+    },
+    "native_machine": "0xaa64",
+    "native_names": {
+      "umberFinchAsk": 9937126,
+      "umberFinchNow": 9937185,
+      "umberFinchStep": 9937244
+    },
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 233023824,
+        "sha256": "f4a8736e48958e728ba0b7414033641b12300b55eec98791471e2f96b871c994"
+      },
+      "app/resources/app.asar": {
+        "bytes": 134494857,
+        "sha256": "9b48eaffea93d36a849279d005c347692f9106dd7c77b609b2cd609cd7937b26"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 12904784,
+        "sha256": "e706925f2ab84db03483ee21dbbd00634bd028d6813c7749f3f62d30e5a17f7d"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 186141150,
+        "sha256": "052bcf6096a817ac14975a4ccaa3c9ad9a05945556053c92148c41f3009e4c3c"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 1600,
+      "app/resources/ion-dist.asar": 6678
+    }
+  },
+  "20.3155.1-x64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 1,
+        "sendUmberFinch": 2,
+        "umber-finch-3": 1,
+        "umber-finch.bin": 2,
+        "umberFinchAsk": 1
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 12653,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9277669,
+        "declared_integrity": true,
+        "landmarks": {
+          "sendUmberFinch": 8599148,
+          "utilityProcess.fork": 2133011,
+          "worker forked": 2384822
+        },
+        "offset": 18276637,
+        "path": ".vite/build/index.chunk-5xh687h2.js",
+        "sha256": "1372f07583c005bc5b3abc6c2767d94333f08db326355e0b86f7fdcae051bf5b"
+      },
+      "resource": {
+        "archive": "app/resources/app.asar",
+        "bytes": 255597,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 155610836,
+        "path": "resources/umber-finch.bin",
+        "sha256": "9f95cf5235891c154b92b2ab55afce0bc15e7ec924621aa1d5cce6fa2f3a3a08"
+      },
+      "sender": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9693,
+        "conditional_write": true,
+        "declared_integrity": true,
+        "input_counter_shape": true,
+        "landmarks": {
+          ".ok&&": 9454,
+          "5e3": 4633,
+          "a:1": 8460,
+          "a:2": 9387,
+          "device_check_token": 8228,
+          "getAllDisplays": 2177,
+          "getAllWebContents": 2775,
+          "getGPUInfo": 974,
+          "getPreferredSystemLanguages": 2535,
+          "getPrimaryDisplay": 2376,
+          "getSystemLocale": 2465,
+          "getSystemVersion": 1616,
+          "input-event": 4978,
+          "isOnBatteryPower": 2675,
+          "isWindowsTokenElevated": 2931,
+          "k?.()": 9464,
+          "net.fetch": 8163,
+          "rawKeyDown": 4640,
+          "sendUmberFinch": 9478,
+          "slice(0,8)": 2194,
+          "statfs": 3019,
+          "timeZone": 2642,
+          "totalmem": 1945,
+          "umber-finch-3": 3855,
+          "umberFinchNow": 4941,
+          "umberFinchStep": 6439,
+          "w.store.a": 4009,
+          "w.store=": 4158
+        },
+        "offset": 33415681,
+        "path": ".vite/build/index.chunk-e7pacadj.js",
+        "sha256": "4a598d83702f01b47cf7fa11a3fc5619ffd4e465781ae1d53335b6d0aa7d1c57"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 284419,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 269272,
+          "gatt.connect": 268752
+        },
+        "offset": 58180360,
+        "path": ".vite/build/mainView.js",
+        "sha256": "ba0178e812de93e1a34be09cd05d6f03c4cd8255720170e08c7268a6bfd49f83"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 78198424,
+        "path": "assets/v1/ce8f0d266-BzrzpPbR.js",
+        "sha256": "f90565e9773d051c34cdf72cdaefe1b6e9cb3028954c19c74a0aae617abc24f6"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1190261,
+        "declared_integrity": true,
+        "landmarks": {
+          "WebAssembly": 480841,
+          "umberFinch": 556493,
+          "umberFinchAsk": 556493
+        },
+        "offset": 3799031,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "1ba92123d0b7bf8386cd526c89682e0e6cb404ce570416c7da53d8f4365a1506"
+      }
+    },
+    "native_machine": "0x8664",
+    "native_names": {
+      "umberFinchAsk": 11821315,
+      "umberFinchNow": 11821374,
+      "umberFinchStep": 11821433
+    },
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 251089232,
+        "sha256": "9bf5fc27fb8c5ce6292e215400859c16073fe69c1572be621216f83f3669580f"
+      },
+      "app/resources/app.asar": {
+        "bytes": 155866433,
+        "sha256": "85406a33c468e7bf06709cc4f2f058d6ac0e447b0d4d912aa2c94d9b274abd71"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 15432016,
+        "sha256": "91020b9faaa9cb1244d7825223e7e3b2ed80ea683a4cd9bb198908277522b262"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 186141150,
+        "sha256": "cc74b20d42e9ddb2e95aaa9f503b03ecae2824388c10fcfc847da0e26d40a1d5"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 2125,
+      "app/resources/ion-dist.asar": 6678
+    }
+  },
+  "20.3155.2-arm64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 0,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 12207,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9276798,
+        "declared_integrity": true,
+        "landmarks": {
+          "utilityProcess.fork": 2132715,
+          "worker forked": 2384526
+        },
+        "offset": 24615585,
+        "path": ".vite/build/index.chunk-f5dm9mwu.js",
+        "sha256": "2df6f1bf614b28ac62c2f2d495da5d9fa88e55780a6c2eb92a446d23f995327f"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 284419,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 269272,
+          "gatt.connect": 268752
+        },
+        "offset": 57945455,
+        "path": ".vite/build/mainView.js",
+        "sha256": "f3fd879d1cf070fcd8817633961ffd279e12bc9fafeaca5d23aab45e21eabbab"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 78198424,
+        "path": "assets/v1/ce8f0d266-BzrzpPbR.js",
+        "sha256": "f90565e9773d051c34cdf72cdaefe1b6e9cb3028954c19c74a0aae617abc24f6"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1111473,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 3653479,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "b30e5f4d9a2544448039f7a2fd3053affe1fab13e37c898347b3331939096bcf"
+      }
+    },
+    "native_machine": "0xaa64",
+    "native_names": {},
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 233023824,
+        "sha256": "1620faa6f58b2eb7bead8771af2807298e7ee57787f9c76db5fbcbaafe972685"
+      },
+      "app/resources/app.asar": {
+        "bytes": 134149996,
+        "sha256": "799cddf49a004935a703d92366a6900e5b1b95b077e308e8389d596a3e244dc8"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 12714320,
+        "sha256": "9fa4da61c1839118e816ea267648f0778098b1bf726e3bb3b2f1c2ac7701a342"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 186141369,
+        "sha256": "00c888cbc771f26d33eef08103b55dc8f407ab5e65f8a4c2c829013091599610"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 1598,
+      "app/resources/ion-dist.asar": 6678
+    }
+  },
+  "20.3155.2-x64.msix": {
+    "archive_counts": {
+      "app/resources/app.asar": {
+        "SendBrowserReport": 0,
+        "cai_glistening_summit": 0,
+        "device_check_token": 0,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      },
+      "app/resources/ion-dist.asar": {
+        "SendBrowserReport": 2,
+        "cai_glistening_summit": 8,
+        "device_check_token": 1,
+        "sendUmberFinch": 0,
+        "umber-finch-3": 0,
+        "umber-finch.bin": 0,
+        "umberFinchAsk": 0
+      }
+    },
+    "block_map": {
+      "blocks": 12644,
+      "mapped_files": 184,
+      "outside_map": [
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x",
+        "[Content_Types].old",
+        "[Content_Types].xml"
+      ],
+      "whole_file_digests": 89
+    },
+    "capabilities": [
+      "internetClient",
+      "localSystemServices",
+      "packagedServices",
+      "runFullTrust",
+      "unvirtualizedResources"
+    ],
+    "components": {
+      "launcher": {
+        "archive": "app/resources/app.asar",
+        "bytes": 9276798,
+        "declared_integrity": true,
+        "landmarks": {
+          "utilityProcess.fork": 2132715,
+          "worker forked": 2384526
+        },
+        "offset": 24760605,
+        "path": ".vite/build/index.chunk-f5dm9mwu.js",
+        "sha256": "2df6f1bf614b28ac62c2f2d495da5d9fa88e55780a6c2eb92a446d23f995327f"
+      },
+      "view": {
+        "archive": "app/resources/app.asar",
+        "bytes": 284419,
+        "declared_integrity": true,
+        "landmarks": {
+          "bluetooth.requestDevice": 269272,
+          "gatt.connect": 268752
+        },
+        "offset": 58090475,
+        "path": ".vite/build/mainView.js",
+        "sha256": "f3fd879d1cf070fcd8817633961ffd279e12bc9fafeaca5d23aab45e21eabbab"
+      },
+      "web_reporter": {
+        "archive": "app/resources/ion-dist.asar",
+        "bytes": 5332,
+        "declared_integrity": true,
+        "landmarks": {
+          "SendBrowserReport": 5281,
+          "browser_report": 1852,
+          "device_check_token": 4387
+        },
+        "offset": 78198424,
+        "path": "assets/v1/ce8f0d266-BzrzpPbR.js",
+        "sha256": "f90565e9773d051c34cdf72cdaefe1b6e9cb3028954c19c74a0aae617abc24f6"
+      },
+      "worker": {
+        "archive": "app/resources/app.asar",
+        "bytes": 1111473,
+        "declared_integrity": true,
+        "landmarks": {},
+        "offset": 3798499,
+        "path": ".vite/build/heavy-work-worker/heavyWorkWorker.js",
+        "sha256": "b30e5f4d9a2544448039f7a2fd3053affe1fab13e37c898347b3331939096bcf"
+      }
+    },
+    "native_machine": "0x8664",
+    "native_names": {},
+    "package_members": {
+      "app/claude.exe": {
+        "bytes": 251089232,
+        "sha256": "42bafd11c5daa11ce66423643de4a9debc6c983b8b4be880b030615a1b758bf0"
+      },
+      "app/resources/app.asar": {
+        "bytes": 155520904,
+        "sha256": "3e17e6e6e17383b36331dfbb7bee29ac28909b12e7c70a70be85f55a39d1df12"
+      },
+      "app/resources/app.asar.unpacked/node_modules/@ant/claude-native/claude-native-binding.node": {
+        "bytes": 15195472,
+        "sha256": "65c627bfd5f0af77707be3e2429c13a4d27a9077bc35a4f86c673d9913fd1ae1"
+      },
+      "app/resources/ion-dist.asar": {
+        "bytes": 186141369,
+        "sha256": "89566774c8b0ef89cde2a8d37f8e95672ce6ef09e20ee206eac4c4ac82968024"
+      }
+    },
+    "packed_members": {
+      "app/resources/app.asar": 2123,
+      "app/resources/ion-dist.asar": 6678
+    }
+  }
+}

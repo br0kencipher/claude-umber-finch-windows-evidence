@@ -1,0 +1,256 @@
+{
+  "19.56994.1-arm64": {
+    "callback_evidence": {
+      "callback_reference": "0x4208cc",
+      "candidate_callback": "0x41ed84",
+      "factory": "0x42089c",
+      "from_stored_target": [
+        {
+          "site": "0x4ce83c",
+          "to": "0x581c18"
+        },
+        {
+          "site": "0x581c7c",
+          "to": "0x421470"
+        }
+      ],
+      "name_address": "0x94ebe6",
+      "name_reference": "0x4208c0",
+      "pointer_slot": "0x9569c8",
+      "routine": "0x421470",
+      "stored_target": "0x4ce770",
+      "table": "0x9569b0",
+      "table_reference": "0x484ca4",
+      "to_table_holder": [
+        {
+          "site": "0x41f8cc",
+          "to": "0x484908"
+        }
+      ]
+    },
+    "edges_checked_against_bytes": 28,
+    "machine": "0xaa64",
+    "native_sha256": "8660696bee256a9e43725c628343d1de6b73ddda9ccd75a3902ebd08da842c19",
+    "normal_named_imports": 480,
+    "receive": {
+      "argument": "w2, #0x200",
+      "call": "0x4227e0",
+      "import_call": "0x8837ac",
+      "setup": "0x4227d8",
+      "wrapper": "0x883788"
+    },
+    "unwind_entries": 47340,
+    "visited_unwind_ranges": 214,
+    "winsock_imports": [
+      "WSACleanup",
+      "WSAGetLastError",
+      "WSASocketW",
+      "WSAStartup",
+      "closesocket",
+      "connect",
+      "getsockopt",
+      "ioctlsocket",
+      "recv",
+      "select",
+      "send",
+      "setsockopt"
+    ]
+  },
+  "19.56994.1-x64": {
+    "callback_evidence": {
+      "callback_reference": "0x59e383",
+      "candidate_callback": "0x59c110",
+      "factory": "0x59e340",
+      "from_stored_target": [
+        {
+          "site": "0x75849e",
+          "to": "0x3f9980"
+        },
+        {
+          "site": "0x3f9a10",
+          "to": "0x59f010"
+        }
+      ],
+      "name_address": "0xb22512",
+      "name_reference": "0x59e37c",
+      "pointer_slot": "0xb336a8",
+      "routine": "0x59f010",
+      "stored_target": "0x7583a0",
+      "table": "0xb33690",
+      "table_reference": "0x7364ef",
+      "to_table_holder": [
+        {
+          "site": "0x59d12e",
+          "to": "0x4f9bf0"
+        },
+        {
+          "site": "0x4f9c37",
+          "to": "0x7360c0"
+        }
+      ]
+    },
+    "edges_checked_against_bytes": 27,
+    "machine": "0x8664",
+    "native_sha256": "0bdea901b9a27ff4dbb6afe5b76cd80c90e584ddc922c91d80e5b2ac09b73226",
+    "normal_named_imports": 490,
+    "receive": {
+      "argument": "r8d, 0x200",
+      "call": "0x5a0728",
+      "import_call": "0xa42890",
+      "setup": "0x5a071f",
+      "wrapper": "0xa42870"
+    },
+    "unwind_entries": 50931,
+    "visited_unwind_ranges": 226,
+    "winsock_imports": [
+      "WSACleanup",
+      "WSAGetLastError",
+      "WSASocketW",
+      "WSAStartup",
+      "closesocket",
+      "connect",
+      "getsockopt",
+      "ioctlsocket",
+      "recv",
+      "select",
+      "send",
+      "setsockopt"
+    ]
+  },
+  "20.3155.1-arm64": {
+    "callback_evidence": {
+      "callback_reference": "0x5983fc",
+      "candidate_callback": "0x5968b4",
+      "factory": "0x5983cc",
+      "from_stored_target": [
+        {
+          "site": "0x40dc14",
+          "to": "0x3b5f94"
+        },
+        {
+          "site": "0x3b5ff8",
+          "to": "0x598fb8"
+        }
+      ],
+      "name_address": "0x97b6e6",
+      "name_reference": "0x5983f0",
+      "pointer_slot": "0x96d618",
+      "routine": "0x598fb8",
+      "stored_target": "0x40db50",
+      "table": "0x96d600",
+      "table_reference": "0x3e8c3c",
+      "to_table_holder": [
+        {
+          "site": "0x5973fc",
+          "to": "0x4edb0c"
+        },
+        {
+          "site": "0x4edb48",
+          "to": "0x3e8888"
+        }
+      ]
+    },
+    "edges_checked_against_bytes": 33,
+    "machine": "0xaa64",
+    "native_sha256": "e706925f2ab84db03483ee21dbbd00634bd028d6813c7749f3f62d30e5a17f7d",
+    "normal_named_imports": 480,
+    "receive": {
+      "argument": "w2, #0x200",
+      "call": "0x599ef0",
+      "import_call": "0x8a4524",
+      "setup": "0x599ee8",
+      "wrapper": "0x8a4500"
+    },
+    "unwind_entries": 48421,
+    "visited_unwind_ranges": 217,
+    "winsock_imports": [
+      "WSACleanup",
+      "WSAGetLastError",
+      "WSASocketW",
+      "WSAStartup",
+      "closesocket",
+      "connect",
+      "getsockopt",
+      "ioctlsocket",
+      "recv",
+      "select",
+      "send",
+      "setsockopt"
+    ]
+  },
+  "20.3155.1-x64": {
+    "callback_evidence": {
+      "callback_reference": "0x5bc883",
+      "candidate_callback": "0x5ba610",
+      "factory": "0x5bc840",
+      "from_stored_target": [
+        {
+          "site": "0x48c4ae",
+          "to": "0x434d90"
+        },
+        {
+          "site": "0x434e1f",
+          "to": "0x5bd4f0"
+        }
+      ],
+      "name_address": "0xb47903",
+      "name_reference": "0x5bc87c",
+      "pointer_slot": "0xb3b4f0",
+      "routine": "0x5bd4f0",
+      "stored_target": "0x48c3c0",
+      "table": "0xb3b4d8",
+      "table_reference": "0x466c5f",
+      "to_table_holder": [
+        {
+          "site": "0x5bb62e",
+          "to": "0x543ac0"
+        },
+        {
+          "site": "0x543b07",
+          "to": "0x466830"
+        }
+      ]
+    },
+    "edges_checked_against_bytes": 32,
+    "machine": "0x8664",
+    "native_sha256": "91020b9faaa9cb1244d7825223e7e3b2ed80ea683a4cd9bb198908277522b262",
+    "normal_named_imports": 490,
+    "receive": {
+      "argument": "r8d, 0x200",
+      "call": "0x5bdc9c",
+      "import_call": "0xa62e70",
+      "setup": "0x5bdc93",
+      "wrapper": "0xa62e50"
+    },
+    "unwind_entries": 51829,
+    "visited_unwind_ranges": 228,
+    "winsock_imports": [
+      "WSACleanup",
+      "WSAGetLastError",
+      "WSASocketW",
+      "WSAStartup",
+      "closesocket",
+      "connect",
+      "getsockopt",
+      "ioctlsocket",
+      "recv",
+      "select",
+      "send",
+      "setsockopt"
+    ]
+  },
+  "20.3155.2-arm64": {
+    "machine": "0xaa64",
+    "native_sha256": "9fa4da61c1839118e816ea267648f0778098b1bf726e3bb3b2f1c2ac7701a342",
+    "normal_named_imports": 459,
+    "unwind_entries": 47736,
+    "winsock_imports": []
+  },
+  "20.3155.2-x64": {
+    "machine": "0x8664",
+    "native_sha256": "65c627bfd5f0af77707be3e2429c13a4d27a9077bc35a4f86c673d9913fd1ae1",
+    "normal_named_imports": 469,
+    "unwind_entries": 51196,
+    "winsock_imports": []
+  }
+}

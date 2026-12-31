@@ -1,0 +1,163 @@
+build,api,dll,iat_rva,from_routine,direct_edges,import_reference,call_rva,form
+19.56994.1-arm64,WSASocketW,ws2_32.dll,0x92ff80,0x876bb8,4216fc>876268 8762b8>876bb8,0x876bd8,0x876bec,ldr
+19.56994.1-arm64,ioctlsocket,ws2_32.dll,0x92ff48,0x8766f8,4216fc>876268 8762d4>8766f8,0x87672c,0x876748,ldr
+19.56994.1-arm64,connect,ws2_32.dll,0x92ff68,0x8766f8,4216fc>876268 8762d4>8766f8,0x8767f4,0x8767f8,ldr
+19.56994.1-arm64,select,ws2_32.dll,0x92ff70,0x8766f8,4216fc>876268 8762d4>8766f8,0x876ad0,0x876ad4,ldr
+19.56994.1-arm64,setsockopt,ws2_32.dll,0x92ff90,0x876350,421758>876350,0x8763dc,0x8763ec,ldr
+19.56994.1-arm64,send,ws2_32.dll,0x92ff58,0x5cdf84,422714>5cdf84,0x5cdfbc,0x5cdff8,ldr
+19.56994.1-arm64,recv,ws2_32.dll,0x92ff98,0x883788,4227e0>883788,0x8837a8,0x8837ac,ldr
+19.56994.1-arm64,closesocket,ws2_32.dll,0x92ff50,0x421470,,0x42281c,0x422820,ldr
+19.56994.1-arm64,CreateFileW,kernel32.dll,0x92f380,0x442844,42288c>44552c 445868>442844,0x442880,0x442894,ldr
+19.56994.1-arm64,NtCreateFile,ntdll.dll,0x92fd40,,,,,untraced
+19.56994.1-arm64,NtReadFile,ntdll.dll,0x92fd60,0x8776f8,42323c>6a012c 6a036c>5bf17c 5bf1f0>8776f8,0x877744,0x87775c,ldr
+19.56994.1-arm64,NtQueryDirectoryFile,ntdll.dll,0x92fd08,,,,,untraced
+19.56994.1-arm64,GetFileInformationByHandleEx,kernel32.dll,0x92f388,0x878620,422bbc>87c18c 87c1f8>87df24 87df48>87e194 87e2b8>878620,0x87867c,0x87868c,ldr
+19.56994.1-arm64,GetEnvironmentStringsW,kernel32.dll,0x92f140,0x87adc4,422df8>87adc4,0x87addc,0x87ade0,ldr
+19.56994.1-arm64,RegOpenKeyExW,advapi32.dll,0x92fa90,0x442abc,422de4>442abc,0x442b24,0x442b38,ldr
+19.56994.1-arm64,RegQueryValueExW,advapi32.dll,0x92fa88,,,,,untraced
+19.56994.1-arm64,NtQuerySystemInformation,ntdll.dll,0x92fd30,,,,,untraced
+19.56994.1-arm64,OpenProcess,kernel32.dll,0x92f500,0x40ba80,42191c>40ba80,0x40ba98,0x40baa4,ldr
+19.56994.1-arm64,ReadProcessMemory,,,,,,,absent
+19.56994.1-arm64,Process32FirstW,kernel32.dll,0x92f340,0x52b730,423338>444ddc 444e1c>52b730,0x52b7d0,0x52b7d4,ldr
+19.56994.1-arm64,Process32NextW,kernel32.dll,0x92f338,0x444450,423360>441fa4 441fcc>444450,0x4444e8,0x4444f4,ldr
+19.56994.1-arm64,CreateToolhelp32Snapshot,kernel32.dll,0x92f348,0x44308c,422d58>44308c,0x443100,0x443104,ldr
+19.56994.1-arm64,QueryFullProcessImageNameW,kernel32.dll,0x92f330,,,,,untraced
+19.56994.1-arm64,GetLastInputInfo,user32.dll,0x92f918,,,,,untraced
+19.56994.1-arm64,GetAsyncKeyState,user32.dll,0x92f968,,,,,untraced
+19.56994.1-arm64,SendInput,user32.dll,0x92f908,,,,,untraced
+19.56994.1-arm64,GetDiskFreeSpaceExW,kernel32.dll,0x92f288,0x421470,,0x423504,0x423518,ldr
+19.56994.1-x64,WSASocketW,ws2_32.dll,0xaf8fb0,0xa351d0,59f452>a34a70 a34ab1>a351d0,0xa351fc,0xa351fc,call
+19.56994.1-x64,ioctlsocket,ws2_32.dll,0xaf8fe0,0xa34e60,59f452>a34a70 a34ad4>a34e60,0xa34ea1,0xa34ea1,call
+19.56994.1-x64,connect,ws2_32.dll,0xaf8fe8,0xa34e60,59f452>a34a70 a34ad4>a34e60,0xa34f49,0xa34f49,call
+19.56994.1-x64,select,ws2_32.dll,0xaf8ff0,0xa34e60,59f452>a34a70 a34ad4>a34e60,0xa350fb,0xa350fb,call
+19.56994.1-x64,setsockopt,ws2_32.dll,0xaf8fd0,0xa34b40,59f4ca>a34b40,0xa34bc9,0xa34bc9,call
+19.56994.1-x64,send,ws2_32.dll,0xaf8f98,0x447f20,5a06ab>447f20,0x447f46,0x447f7c,mov
+19.56994.1-x64,recv,ws2_32.dll,0xaf8fc8,0xa42870,5a0728>a42870,0xa42890,0xa42890,call
+19.56994.1-x64,closesocket,ws2_32.dll,0xaf8fc0,0x59f010,,0x5a0765,0x5a0765,call
+19.56994.1-x64,CreateFileW,kernel32.dll,0xaf8348,0x5cbc20,5a1747>5cc630 5cc6c1>5cbc20,0x5cbc68,0x5cbc68,call
+19.56994.1-x64,NtCreateFile,ntdll.dll,0xaf8da0,,,,,untraced
+19.56994.1-x64,NtReadFile,ntdll.dll,0xaf8d38,0xa36580,5a095b>3bdcb0 3bded5>7ec860 7ec8e0>a36580,0xa365eb,0xa365eb,call
+19.56994.1-x64,NtQueryDirectoryFile,ntdll.dll,0xaf8d68,,,,,untraced
+19.56994.1-x64,GetFileInformationByHandleEx,kernel32.dll,0xaf8300,0xa37280,5a07f5>a3ae20 a3ae8c>a3cc20 a3cc40>a3ce60 a3cfd4>a37280,0xa372e4,0xa372e4,call
+19.56994.1-x64,GetEnvironmentStringsW,kernel32.dll,0xaf8378,0x59f010,,0x5a0a2f,0x5a0a2f,call
+19.56994.1-x64,RegOpenKeyExW,advapi32.dll,0xaf8ab0,0x5cbe50,5a0d4a>5cbe50,0x5cbec4,0x5cbec4,call
+19.56994.1-x64,RegQueryValueExW,advapi32.dll,0xaf8a48,,,,,untraced
+19.56994.1-x64,NtQuerySystemInformation,ntdll.dll,0xaf8d40,,,,,untraced
+19.56994.1-x64,OpenProcess,kernel32.dll,0xaf84b8,0x583030,5a10c6>583030,0x583045,0x583045,call
+19.56994.1-x64,ReadProcessMemory,kernel32.dll,0xaf8548,,,,,untraced
+19.56994.1-x64,Process32FirstW,kernel32.dll,0xaf8468,0x3138f0,5a1a03>5ce400 5ce446>3138f0,0x313988,0x313988,call
+19.56994.1-x64,Process32NextW,kernel32.dll,0xaf8470,0x5cdab0,5a1a3f>5cb010 5cb027>5cdab0,0x5cdb2d,0x5cdb46,mov
+19.56994.1-x64,CreateToolhelp32Snapshot,kernel32.dll,0xaf8460,0x5cc380,5a0e11>5cc380,0x5cc3eb,0x5cc3eb,call
+19.56994.1-x64,QueryFullProcessImageNameW,kernel32.dll,0xaf8538,,,,,untraced
+19.56994.1-x64,GetLastInputInfo,user32.dll,0xaf8830,,,,,untraced
+19.56994.1-x64,GetAsyncKeyState,user32.dll,0xaf8970,,,,,untraced
+19.56994.1-x64,SendInput,user32.dll,0xaf8840,,,,,untraced
+19.56994.1-x64,GetDiskFreeSpaceExW,kernel32.dll,0xaf8370,0x59f010,,0x5a2110,0x5a2110,call
+20.3155.1-arm64,WSASocketW,ws2_32.dll,0x951f78,0x897a30,599280>8970e0 897130>897a30,0x897a50,0x897a64,ldr
+20.3155.1-arm64,ioctlsocket,ws2_32.dll,0x951f60,0x897570,599280>8970e0 89714c>897570,0x8975a4,0x8975c0,ldr
+20.3155.1-arm64,connect,ws2_32.dll,0x951f68,0x897570,599280>8970e0 89714c>897570,0x89766c,0x897670,ldr
+20.3155.1-arm64,select,ws2_32.dll,0x951f70,0x897570,599280>8970e0 89714c>897570,0x897948,0x89794c,ldr
+20.3155.1-arm64,setsockopt,ws2_32.dll,0x951f58,0x8971c8,5992dc>8971c8,0x897254,0x897264,ldr
+20.3155.1-arm64,send,ws2_32.dll,0x951f50,0x644668,599e70>644668,0x6446a0,0x6446dc,ldr
+20.3155.1-arm64,recv,ws2_32.dll,0x951f80,0x8a4500,599ef0>8a4500,0x8a4520,0x8a4524,ldr
+20.3155.1-arm64,closesocket,ws2_32.dll,0x951f90,0x598fb8,,0x599f2c,0x599f30,ldr
+20.3155.1-arm64,CreateFileW,kernel32.dll,0x951510,0x898f44,599dec>41f2a4 41f404>89939c 899408>898f44,0x8990b4,0x8990bc,ldr
+20.3155.1-arm64,NtCreateFile,ntdll.dll,0x951d18,,,,,untraced
+20.3155.1-arm64,NtReadFile,ntdll.dll,0x951d50,0x898570,59a57c>41eb70 41edcc>637bcc 637c40>898570,0x8985bc,0x8985d4,ldr
+20.3155.1-arm64,NtQueryDirectoryFile,ntdll.dll,0x951d58,,,,,untraced
+20.3155.1-arm64,GetFileInformationByHandleEx,kernel32.dll,0x951538,0x899498,59a140>89d004 89d070>89ed9c 89edc0>89f00c 89f130>899498,0x8994f4,0x899504,ldr
+20.3155.1-arm64,GetEnvironmentStringsW,kernel32.dll,0x951140,0x89bc3c,59a2bc>89bc3c,0x89bc54,0x89bc58,ldr
+20.3155.1-arm64,RegOpenKeyExW,advapi32.dll,0x951a98,0x45f3d8,59a2ac>45f9a8 4600c0>45f3d8,0x45f440,0x45f454,ldr
+20.3155.1-arm64,RegQueryValueExW,advapi32.dll,0x951a80,,,,,untraced
+20.3155.1-arm64,NtQuerySystemInformation,ntdll.dll,0x951d68,,,,,untraced
+20.3155.1-arm64,OpenProcess,kernel32.dll,0x951580,0x463018,59a648>463018,0x46306c,0x463078,ldr
+20.3155.1-arm64,ReadProcessMemory,,,,,,,absent
+20.3155.1-arm64,Process32FirstW,kernel32.dll,0x951500,0x4629c4,59a2ac>45f9a8 4602ac>4629c4,0x462a6c,0x462a70,ldr
+20.3155.1-arm64,Process32NextW,kernel32.dll,0x951508,0x461f18,59a2ac>45f9a8 460550>45e8c0 45e8e8>461f18,0x461fb0,0x461fbc,ldr
+20.3155.1-arm64,CreateToolhelp32Snapshot,kernel32.dll,0x9514f8,0x460b6c,59a2ac>45f9a8 45fc5c>460b6c,0x460be0,0x460be4,ldr
+20.3155.1-arm64,QueryFullProcessImageNameW,kernel32.dll,0x951390,,,,,untraced
+20.3155.1-arm64,GetLastInputInfo,user32.dll,0x951898,,,,,untraced
+20.3155.1-arm64,GetAsyncKeyState,user32.dll,0x951908,,,,,untraced
+20.3155.1-arm64,SendInput,user32.dll,0x9518d0,,,,,untraced
+20.3155.1-arm64,GetDiskFreeSpaceExW,kernel32.dll,0x9512c0,0x45f9a8,59a2ac>45f9a8,0x4605ac,0x4605b4,ldr
+20.3155.1-x64,WSASocketW,ws2_32.dll,0xb1bf98,0xa55890,5bd8b1>a55130 a55171>a55890,0xa558bc,0xa558bc,call
+20.3155.1-x64,ioctlsocket,ws2_32.dll,0xb1bfd0,0xa55520,5bd8b1>a55130 a55194>a55520,0xa55561,0xa55561,call
+20.3155.1-x64,connect,ws2_32.dll,0xb1bfe0,0xa55520,5bd8b1>a55130 a55194>a55520,0xa55609,0xa55609,call
+20.3155.1-x64,select,ws2_32.dll,0xb1bfb8,0xa55520,5bd8b1>a55130 a55194>a55520,0xa557bb,0xa557bb,call
+20.3155.1-x64,setsockopt,ws2_32.dll,0xb1bfe8,0xa55200,5bd924>a55200,0xa55289,0xa55289,call
+20.3155.1-x64,send,ws2_32.dll,0xb1bff0,0x63c200,5bdc2f>63c200,0x63c226,0x63c25c,mov
+20.3155.1-x64,recv,ws2_32.dll,0xb1bfb0,0xa62e50,5bdc9c>a62e50,0xa62e70,0xa62e70,call
+20.3155.1-x64,closesocket,ws2_32.dll,0xb1bfc8,0x5bd4f0,,0x5bdcd9,0x5bdcd9,call
+20.3155.1-x64,CreateFileW,kernel32.dll,0xb1b550,0xa57590,5bdee3>787cc0 787e9c>a57840 a578b6>a57590,0xa576da,0xa576da,call
+20.3155.1-x64,NtCreateFile,ntdll.dll,0xb1bdc8,,,,,untraced
+20.3155.1-x64,NtReadFile,ntdll.dll,0xb1bd48,0xa56c40,5bdee3>787cc0 787f57>a56c40,0xa56cab,0xa56cab,call
+20.3155.1-x64,NtQueryDirectoryFile,ntdll.dll,0xb1bda0,,,,,untraced
+20.3155.1-x64,GetFileInformationByHandleEx,kernel32.dll,0xb1b548,0xa57940,5bdd69>a5b400 a5b46c>a5d200 a5d220>a5d440 a5d5b4>a57940,0xa579a4,0xa579a4,call
+20.3155.1-x64,GetEnvironmentStringsW,kernel32.dll,0xb1b318,0x5bd4f0,,0x5bdf87,0x5bdf87,call
+20.3155.1-x64,RegOpenKeyExW,advapi32.dll,0xb1ba38,0x49c660,5be226>49cb90 49cf15>49c660,0x49c6d4,0x49c6d4,call
+20.3155.1-x64,RegQueryValueExW,advapi32.dll,0xb1ba18,,,,,untraced
+20.3155.1-x64,NtQuerySystemInformation,ntdll.dll,0xb1bd80,,,,,untraced
+20.3155.1-x64,OpenProcess,kernel32.dll,0xb1b560,0x4a0040,5be515>4a0040,0x4a00a0,0x4a00a0,call
+20.3155.1-x64,ReadProcessMemory,kernel32.dll,0xb1b478,,,,,untraced
+20.3155.1-x64,Process32FirstW,kernel32.dll,0xb1b460,0x31c430,5be226>49cb90 49d467>49fec0 49ff06>31c430,0x31c4c8,0x31c4c8,call
+20.3155.1-x64,Process32NextW,kernel32.dll,0xb1b468,0x49f580,5be226>49cb90 49d490>49b810 49b827>49f580,0x49f5fd,0x49f616,mov
+20.3155.1-x64,CreateToolhelp32Snapshot,kernel32.dll,0xb1b458,0x49de20,5be226>49cb90 49cc41>49de20,0x49de8b,0x49de8b,call
+20.3155.1-x64,QueryFullProcessImageNameW,kernel32.dll,0xb1b590,,,,,untraced
+20.3155.1-x64,GetLastInputInfo,user32.dll,0xb1b958,,,,,untraced
+20.3155.1-x64,GetAsyncKeyState,user32.dll,0xb1b810,,,,,untraced
+20.3155.1-x64,SendInput,user32.dll,0xb1b628,,,,,untraced
+20.3155.1-x64,GetDiskFreeSpaceExW,kernel32.dll,0xb1b390,0x49cb90,5be226>49cb90,0x49d826,0x49d826,call
+20.3155.2-arm64,WSASocketW,,,,,,,absent
+20.3155.2-arm64,ioctlsocket,,,,,,,absent
+20.3155.2-arm64,connect,,,,,,,absent
+20.3155.2-arm64,select,,,,,,,absent
+20.3155.2-arm64,setsockopt,,,,,,,absent
+20.3155.2-arm64,send,,,,,,,absent
+20.3155.2-arm64,recv,,,,,,,absent
+20.3155.2-arm64,closesocket,,,,,,,absent
+20.3155.2-arm64,CreateFileW,kernel32.dll,0x931270,,,,,untraced
+20.3155.2-arm64,NtCreateFile,ntdll.dll,0x931d18,,,,,untraced
+20.3155.2-arm64,NtReadFile,ntdll.dll,0x931d30,,,,,untraced
+20.3155.2-arm64,NtQueryDirectoryFile,ntdll.dll,0x931cc8,,,,,untraced
+20.3155.2-arm64,GetFileInformationByHandleEx,kernel32.dll,0x931388,,,,,untraced
+20.3155.2-arm64,GetEnvironmentStringsW,kernel32.dll,0x9313d0,,,,,untraced
+20.3155.2-arm64,RegOpenKeyExW,advapi32.dll,0x931968,,,,,untraced
+20.3155.2-arm64,RegQueryValueExW,advapi32.dll,0x931980,,,,,untraced
+20.3155.2-arm64,NtQuerySystemInformation,ntdll.dll,0x931cb8,,,,,untraced
+20.3155.2-arm64,OpenProcess,kernel32.dll,0x9314b0,,,,,untraced
+20.3155.2-arm64,ReadProcessMemory,,,,,,,absent
+20.3155.2-arm64,Process32FirstW,kernel32.dll,0x9314a0,,,,,untraced
+20.3155.2-arm64,Process32NextW,kernel32.dll,0x9314a8,,,,,untraced
+20.3155.2-arm64,CreateToolhelp32Snapshot,kernel32.dll,0x931498,,,,,untraced
+20.3155.2-arm64,QueryFullProcessImageNameW,kernel32.dll,0x931490,,,,,untraced
+20.3155.2-arm64,GetLastInputInfo,user32.dll,0x9318c0,,,,,untraced
+20.3155.2-arm64,GetAsyncKeyState,user32.dll,0x931940,,,,,untraced
+20.3155.2-arm64,SendInput,user32.dll,0x931688,,,,,untraced
+20.3155.2-arm64,GetDiskFreeSpaceExW,,,,,,,absent
+20.3155.2-x64,WSASocketW,,,,,,,absent
+20.3155.2-x64,ioctlsocket,,,,,,,absent
+20.3155.2-x64,connect,,,,,,,absent
+20.3155.2-x64,select,,,,,,,absent
+20.3155.2-x64,setsockopt,,,,,,,absent
+20.3155.2-x64,send,,,,,,,absent
+20.3155.2-x64,recv,,,,,,,absent
+20.3155.2-x64,closesocket,,,,,,,absent
+20.3155.2-x64,CreateFileW,kernel32.dll,0xaf4288,,,,,untraced
+20.3155.2-x64,NtCreateFile,ntdll.dll,0xaf4d60,,,,,untraced
+20.3155.2-x64,NtReadFile,ntdll.dll,0xaf4d10,,,,,untraced
+20.3155.2-x64,NtQueryDirectoryFile,ntdll.dll,0xaf4d40,,,,,untraced
+20.3155.2-x64,GetFileInformationByHandleEx,kernel32.dll,0xaf45b0,,,,,untraced
+20.3155.2-x64,GetEnvironmentStringsW,kernel32.dll,0xaf43d8,,,,,untraced
+20.3155.2-x64,RegOpenKeyExW,advapi32.dll,0xaf49c8,,,,,untraced
+20.3155.2-x64,RegQueryValueExW,advapi32.dll,0xaf4a80,,,,,untraced
+20.3155.2-x64,NtQuerySystemInformation,ntdll.dll,0xaf4cf0,,,,,untraced
+20.3155.2-x64,OpenProcess,kernel32.dll,0xaf4550,,,,,untraced
+20.3155.2-x64,ReadProcessMemory,kernel32.dll,0xaf45a0,,,,,untraced
+20.3155.2-x64,Process32FirstW,kernel32.dll,0xaf4390,,,,,untraced
+20.3155.2-x64,Process32NextW,kernel32.dll,0xaf4388,,,,,untraced
+20.3155.2-x64,CreateToolhelp32Snapshot,kernel32.dll,0xaf4398,,,,,untraced
+20.3155.2-x64,QueryFullProcessImageNameW,kernel32.dll,0xaf4590,,,,,untraced
+20.3155.2-x64,GetLastInputInfo,user32.dll,0xaf4930,,,,,untraced
+20.3155.2-x64,GetAsyncKeyState,user32.dll,0xaf48d8,,,,,untraced
+20.3155.2-x64,SendInput,user32.dll,0xaf4880,,,,,untraced
+20.3155.2-x64,GetDiskFreeSpaceExW,,,,,,,absent
