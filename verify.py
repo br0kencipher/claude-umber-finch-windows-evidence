@@ -30,6 +30,23 @@ def require(condition):
         raise ValueError("Unexpected evidence")
 
 
+def archive_member(raw, directory, block, target):
+    """Return only the pinned archive member, verified by name, size and digest."""
+    entry = directory
+    for part in target["path"].split("/"):
+        entry = entry["files"][part]
+    offset = 8 + block + int(entry["offset"])
+    require(not entry.get("unpacked") and entry["size"] == target["size_bytes"])
+    if "offset_in_asar" in target:
+        require(offset == target["offset_in_asar"])
+    content = raw[offset:offset + entry["size"]]
+    require(len(content) == entry["size"])
+    require(hashlib.sha256(content).hexdigest() == target["sha256"])
+    if "integrity" in entry:
+        require(entry["integrity"]["hash"] == target["sha256"])
+    return content
+
+
 def verify_msix(path):
     """Verify the entire public MSIX first, then locate the JS using the ASAR directory."""
     data = json.loads((HERE / "evidence.json").read_bytes())["public_package"]
@@ -49,13 +66,16 @@ def verify_msix(path):
     require(one == 4 and 0 < length < block)
     directory = json.loads(raw[16:16 + length])
     target = data["reporter"]
-    entry = directory
-    for part in target["path"].split("/"):
-        entry = entry["files"][part]
-    offset = 8 + block + int(entry["offset"])
-    script = raw[offset:offset + entry["size"]]
-    require(offset == target["offset_in_asar"] and len(script) == target["size_bytes"])
-    require(hashlib.sha256(script).hexdigest() == target["sha256"] == entry["integrity"]["hash"])
+    script = archive_member(raw, directory, block, target)
+    resources = {member["path"]: member for member in data["archive_members"]}
+    binary = resources["resources/umber-finch.bin"]
+    view = resources[".vite/build/mainView.js"]
+    archive_member(raw, directory, block, binary)
+    view_source = archive_member(raw, directory, block, view).lower()
+    request_count = view_source.count(b"bluetooth.requestdevice")
+    connect_count = view_source.count(b"gatt.connect")
+    require(request_count == 1 and connect_count == 1)
+    require(b"bluetooth" not in script.lower())
 
     # Static landmarks in the pinned build. A human still has to interpret their control flow.
     anchors = {
@@ -82,6 +102,9 @@ def verify_msix(path):
     require(b'method:"POST"' in script and b'redirect:"error"' in script)
     require(b"(await f({a:2" in script and b")).ok&&P.n&&k?.()" in script)
     return {"package_sha256": EXPECTED, "reporter_sha256": target["sha256"],
+            "resource_bytes": binary["size_bytes"], "resource_sha256": binary["sha256"],
+            "view_sha256": view["sha256"], "view_device_request_literals": request_count,
+            "view_gatt_connect_literals": connect_count, "reporter_bluetooth_literals": 0,
             "static_anchors_verified": len(anchors), "runtime_confirmed_by_package": False}
 
 

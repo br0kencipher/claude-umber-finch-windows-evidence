@@ -1,105 +1,205 @@
 # Umber Finch on Windows
 
-**The evidence strongly supports an HTTP success response to one Umber Finch report on Windows.** On the system examined, Claude Desktop logged a worker start and created a populated `umber-finch-3.json` about three seconds later. In the Windows build identified in the surrounding logs, the only marker writer I found runs after the **final report POST returns HTTP 2xx** and a separate local condition passes.
+**Claude Desktop logged two Umber Finch worker starts on one Windows PC. We found strong evidence that one device report received a successful HTTP response.**
 
-I did not recover the raw HTTP response. The evidence establishes the client's success condition and supports one successful exchange. The exact status code, backend processing and retention remain unknown.
+About three seconds after the first start, Windows created `umber-finch-3.json`. We traced the write in Claude Desktop **19.56994.1 for Windows x64**. The app checks the **final report POST** before saving that file. A worker launch alone would tell us only that the check started.
 
-![Windows evidence timeline showing the worker start, marker write and HTTP success condition](./windows-evidence.png)
+> **In brief**  
+> **What is Umber Finch?** It was a device check in a Claude Desktop fraud-prevention test.  
+> **Did a report get through?** The timing and the Windows code point to one HTTP 2xx response. We did not recover the response or the submitted fields.  
+> **Did it scan nearby Bluetooth devices?** We couldn’t attribute a scan, pairing request or connection to Umber Finch.
 
-[Two-page brief](./Umber-Finch-Windows.pdf) · [Evidence summary](./evidence.json) · [Offline verifier](./verify.py) · [Public package fingerprints](./PACKAGE-SHA256.txt) · [Release checksums](./SHA256SUMS.txt)
+[Windows timeline](#what-happened-on-windows) · [Bluetooth findings](#did-umber-finch-use-bluetooth) · [Check your PC](#check-your-own-windows-pc) · [Verify the package](#verify-the-windows-package)
+
+![Windows evidence timeline showing a worker launch followed about three seconds later by the third marker](./windows-evidence.png)
+
+[Anthropic says](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) it ended the test, began deleting the collected data and removed the code in stable build **20.3155.2**. The company describes device identifiers, hardware, security settings and network information among the data collected across the test. Those categories do not tell us which fields this PC sent.
+
+The same FAQ explains that a file can appear when the app asks permission to run a check. That made **which file appeared, when, and which code wrote it** especially important.
+
+---
+
+## Why we started in the browser
+
+Claude Desktop uses [Electron](https://www.electronjs.org/docs/latest/tutorial/process-model). Chromium renders its web content, and Electron’s [network API](https://www.electronjs.org/docs/latest/api/net#netfetchinput-init) can send requests through Chromium’s network stack. That gave us a starting point for a desktop investigation. We could look for the host, the request path and, where available, the response itself.
+
+We kept Desktop’s own Chromium data separate from visits to `claude.ai` in Chrome and Edge. Those browsers also use Chromium, but each has its own cache. We checked Firefox for comparison.
+
+| Client | What we found on Windows |
+| --- | --- |
+| Claude Desktop | An HTTPS record with a measured round-trip time for `s-cdn.anthropic.com`. The record showed no request path. |
+| Chrome | HTTP 200 for `s-cdn.anthropic.com/s.js`. Only one of two cached responses identified `claude.ai` as both the top-level site and the current frame. |
+| Edge | A JavaScript cache key linked `claude.ai` to `s-cdn.anthropic.com/js/s-122.js`. The response body and status were unavailable. |
+| Firefox | No Sift URL appeared in the readable cache keys. Earlier requests remain possible. |
+
+<details>
+<summary><strong>What the Sift script proves, and where the evidence stops</strong></summary>
+
+We used Chrome’s [cache partition key](https://developer.chrome.com/blog/http-cache-partitioning) to select the response associated with `claude.ai`. Its metadata contained `Sift Science, Inc.` and its gzip-compressed body expanded to **58,420 bytes** of JavaScript.
+
+```text
+SHA-256 of the decoded script
+f3eca28af55db0ed9921bf3151e1a07b3b43684b50154ef507dcc9e4b57f0b7c
+```
+
+We independently decompressed the script in [David Bellamy’s macOS evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence) and obtained the same digest.
+
+Fetching `/s.js` downloads the script. A separate request to `/images/<number>.gif` can send page information in its query string. The one-pixel image is the response.
+
+We found no such image request in Chrome’s active HTTP index. The Desktop HTTP cache and Edge HTTP index were locked during the review. **We could not establish that a Sift beacon carried a private chat title, link or account ID from this PC.**
+
+</details>
+
+---
 
 ## What happened on Windows
 
-The case covers **one Windows x64 installation**. The local observations below are a redacted account. The code path in the public Windows package can be checked independently.
+Sift’s image requests and Umber Finch’s device reports are separate mechanisms. To investigate **Umber Finch**, we compared the main log, two similarly named files and the code that decides when to write them.
 
-| Relative time | Observation | Evidentiary value |
-| --- | --- | --- |
-| Within a minute before the first launch | A main-log entry referenced the `19.56994.1.0` Windows package and its app archive. | Identifies the likely build in use. |
-| T+0 | Claude logged `[umber-finch] worker forked`. | The worker started. This line alone says nothing about submission. |
-| About T+3 seconds | Windows file creation and last-write times for `umber-finch-3.json` fell in the same short interval. The file contained one nonempty string property named `a`. | The timing and shape correspond to the success-dependent write in the Windows client. |
-| Within five minutes after launch | Additional log entries referenced the same Windows package version. | Corroborates the build attribution on both sides of the event. |
-| A later day | A second distinct worker start occurred near a write to `umber-finch.json`. | A second launch is established. A second successful upload remains unverified. |
+| Relative time | Evidence |
+| --- | --- |
+| Within a minute before launch | The main log referenced Windows package `19.56994.1.0` and its application archive. |
+| **T+0** | Claude logged `[umber-finch] worker forked`. |
+| **About T+3 seconds** | Windows created and wrote `umber-finch-3.json`. It contained one nonempty string property named `a`. Its value is withheld. |
+| Within five minutes after launch | The same package version appeared again in the log. |
+| A later day | A second worker started near a write to `umber-finch.json`. That file alone cannot establish a second successful submission. |
 
-The log times have whole-second precision. The timeline rounds the file times and omits calendar dates. The surrounding version references and Windows package deployment events support the build attribution. The historical executable itself was no longer available for a direct byte comparison.
+The log records whole seconds. We rounded the timing and omitted personal timestamps. The logs and Windows deployment history identify the likely build. The historical executable had already been replaced, so we checked the public package separately.
 
-## Why the third marker matters
+### Why the third marker matters
 
-I checked the x64 MSIX for **Claude Desktop 19.56994.1**, published on 22 December 2026. The package and its embedded signature block have the SHA-256 values listed in [Microsoft's pinned WinGet manifest](https://github.com/microsoft/winget-pkgs/blob/86d906515a8f7529dbc9829b001687aac832ac98/manifests/a/Anthropic/Claude/19.56994.1/Anthropic.Claude.installer.yaml). I opened the MSIX as an archive and inspected the JavaScript as data. The installer and device-check program were never run during this verification.
+The client uses the same endpoint to start the check and submit the report. **Success at the first stage alone cannot explain the third marker.**
 
-The relevant module is `.vite/build/index.chunk-ck6djmjl.js` inside `app/resources/app.asar`. It is 9,696 bytes long. The module starts at byte 23,814,817 of the uncompressed ASAR. **Offsets in the following table are zero-based offsets inside that module.**
+```text
+POST /api/organizations/{org}/device_check_token
+
+Initial request succeeds
+    |
+    +-- Final report POST
+          |
+          +-- Response outside 200–299  →  No write on this path
+          |
+          +-- Response in 200–299
+                |
+                +-- Additional condition passes and writer is available
+                      |
+                      +-- Write umber-finch-3.json
+```
+
+The client checks [`Response.ok`](https://developer.mozilla.org/en-US/docs/Web/API/Response/ok) on the final response before calling the file writer. That property is true for HTTP statuses **200–299**.
+
+A missing marker cannot rule out an earlier report. The client can reuse an existing value or skip the write. A file can also be copied or restored. That’s why we compared its creation and write times with the worker log.
+
+<details>
+<summary><strong>Technical evidence · 11 byte offsets inside the Windows reporter</strong></summary>
+
+The module `.vite/build/index.chunk-ck6djmjl.js` starts at byte **23,814,817** of `app/resources/app.asar`. The offsets below start at zero inside the **9,696-byte module**.
 
 | Byte offset | What to inspect |
 | ---: | --- |
-| 3,855 | The store is named `umber-finch-3`. |
-| 4,009 and 4,158 | The helper reads the existing property, then defines a callback that can write a new value. Defining the callback does not persist the value. |
-| 8,161 and 8,226 | Electron's network request function targets `POST /api/organizations/{org}/device_check_token`. |
-| 8,458 | The initial request has its own response check. Success here alone does not invoke the writer. |
-| 8,740 and 8,767 | The caller takes the helper's third return value as the deferred writer. |
-| 9,385 | The client builds the final report request. |
-| 9,452 and 9,462 | The client awaits that request and checks the response's `ok` flag. Only after that succeeds and a further condition is truthy can it invoke the writer. |
+| 3,855 | The `umber-finch-3` store name |
+| 4,009 and 4,158 | Read the saved value and define a deferred write |
+| 8,161 and 8,226 | Electron’s request function and the endpoint |
+| 8,458 | Initial request stage |
+| 8,740 and 8,767 | Obtain the deferred writer from the helper |
+| 9,385 | Final report request stage |
+| 9,452 and 9,462 | Check the final response and another condition, then invoke the writer |
 
-The reporter has one assignment to this store and one invocation of that callback. The exact store-name literal occurs once in the application archive and zero times in the packaged web archive. The [Electron network API](https://www.electronjs.org/docs/latest/api/net#netfetchinput-init) returns a Fetch response. [`Response.ok`](https://developer.mozilla.org/en-US/docs/Web/API/Response/ok) denotes a status in the **200–299** range.
+The exact store name occurs once in `app.asar` and zero times in `ion-dist.asar`, the packaged web archive. We found one assignment to this store and one invocation of the callback in the reporter.
+
+</details>
+
+---
+
+## Did Umber Finch use Bluetooth?
+
+**Checking for an adapter, asking to see nearby devices and connecting to a device are three different actions.** We looked for evidence of each.
+
+| Question | Evidence and limits |
+| --- | --- |
+| Could the device check detect Bluetooth hardware? | [Symbolic Software’s analysis](https://symbolic.software/blog/2026-12-29-umber-finch/) describes a Windows registry check for the presence of a Bluetooth controller. We could not establish whether this PC ran that check or sent its result. |
+| Can Claude Desktop request a Bluetooth device? | Yes. In the historical Windows package, `mainView.js` contains `bluetooth.requestDevice` and `gatt.connect` near Buddy and Nordic UART references. [Anthropic’s Hardware Buddy documentation](https://github.com/anthropics/claude-desktop-buddy/blob/main/REFERENCE.md) describes a Bluetooth device picker and a permission prompt. |
+| Can we attribute a scan or connection to Umber Finch? | The reporter had no literal Bluetooth references. We found no Bluetooth or Buddy events in 32 Claude logs. The Windows Bluetooth logs lacked coverage for the launches, so we can neither confirm nor exclude a scan. |
+
+### Where the binary was
+
+In the **19.56994.1** MSIX, `resources/umber-finch.bin` is a **254,789-byte member** of `app/resources/app.asar`. It does not appear as a separate file in the installer’s outer directory. We found no member with that name in the later **20.3155.2** installation we checked.
 
 ```text
-worker started
-    |
-    +-- initial request succeeded       insufficient on its own
-    |
-    +-- final report POST completed
-          |
-          +-- response.ok false          no marker write on this path
-          |
-          +-- response.ok true
-                |
-                +-- additional condition and writer available
-                      |
-                      +-- persist umber-finch-3.json
+Windows x64 MSIX
+└── app/resources/app.asar
+    ├── resources/umber-finch.bin
+    ├── .vite/build/index.chunk-ck6djmjl.js
+    └── .vite/build/mainView.js
 ```
 
-**This is a one-way test.** A new write by this code requires a successful response. An existing value can be reused, and some requests do not produce a writer. **A missing marker cannot rule out an earlier report.** A populated file in isolation could also have been copied, restored, or changed. The close timing with a worker start is important.
+[Published analysis](https://objective-see.org/blog/blog_0x8B.html) describes the resource as an encrypted payload. The stored bytes passed the archive’s integrity check. They had no standard Windows PE, ELF or WebAssembly header. [Ghidra can import raw bytes](https://ghidra.re/ghidra_docs/GhidraClass/Beginner/Introduction_to_Ghidra_Student_Guide.html), but interpreting encrypted data as instructions would give us unreliable results. We did not decrypt or execute the payload. Its internal behavior remains unverified in this investigation.
 
-## Public artifact hashes
+---
 
-| Object | SHA-256 |
+## Files included
+
+| File | Contents |
 | --- | --- |
-| Official Windows x64 MSIX | `4a0068ff83d22f45d163aa0de7bc9213534926faab608f6babd741fc58641781` |
-| Embedded AppxSignature.p7x | `7bc9d25037469391fb7c1a205bdda9ab6a60cdd9b86917551807f719094e9250` |
-| app/claude.exe | `3383a519a11793d104b9fb9a2fdaf519dbf1f9f06e87dcf6f52a829078329236` |
-| app/resources/app.asar | `5b7dcb9855c227a423d7c5d255e4bd5d25aa8a9bc15b3307837b63a4c328d542` |
-| Reporter JavaScript member | `dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c` |
+| [`evidence.json`](./evidence.json) | Redacted timeline, browser observations, package sources and byte offsets |
+| [`verify.py`](./verify.py) | Offline verifier for the Windows package and local Desktop records |
+| [`PACKAGE-SHA256.txt`](./PACKAGE-SHA256.txt) | Seven public software hashes, including the binary and Bluetooth-related view script |
+| [`SHA256SUMS.txt`](./SHA256SUMS.txt) | Checksums for the other six release files |
+| [`windows-evidence.png`](./windows-evidence.png) | Shareable timeline |
+| [`Umber-Finch-Windows.pdf`](./Umber-Finch-Windows.pdf) | Two-page summary of the Windows finding |
 
-The first two digests can be checked against WinGet. The remaining three are calculated from the downloaded package. The reporter digest also agrees with its ASAR integrity entry. The signature-block comparison checks the published bytes. It is not a separate certificate-chain validation.
+## Check your own Windows PC
 
-## Reproduce the package check
-
-1. Use the x64 **MSIX** entry in the [version-pinned manifest](https://github.com/microsoft/winget-pkgs/blob/86d906515a8f7529dbc9829b001687aac832ac98/manifests/a/Anthropic/Claude/19.56994.1/Anthropic.Claude.installer.yaml). Download the listed file from `downloads.claude.ai`. Keep it as data. Do not install or downgrade Claude.
-2. Place [verify.py](./verify.py) and [evidence.json](./evidence.json) in the same folder. The verifier uses only Python 3.11+ standard-library modules, makes no network requests and writes no files. It expects this exact version and architecture.
-3. From that folder, give the verifier the path to the saved MSIX.
-
-```powershell
-py -3 -I -B .\verify.py --msix ".\Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.msix"
-```
-
-I ran the verifier on the original package and a test copy with one byte changed. It verified the original and rejected the altered copy. A successful check reports the package digest, the reporter digest and **11 verified code landmarks**. These checks locate the relevant branches in a pinned binary. They cannot establish what happened on another person's computer.
-
-## Optional local check
+Open PowerShell in the extracted folder. The verifier uses Python 3.11 or newer, needs no third-party packages and makes no network requests.
 
 ```powershell
 py -3 -I -B .\verify.py --local
 ```
 
-On Windows, the optional check looks in the current profile's standard Local and Roaming Claude main-log folders and checks the Roaming third marker. It returns counts, a structural label and timing flags. It never prints the stored value, paths, account identifiers or log lines. The ten-second proximity check allows one second of timestamp rounding. It is a screening threshold, not a protocol guarantee.
+This reads the Desktop main logs under `%LOCALAPPDATA%\Claude\logs` and `%APPDATA%\Claude\logs`, plus `%APPDATA%\Claude\umber-finch-3.json`. We reviewed browser caches separately. The verifier does not read them.
 
-The check covers the observed folder layout. Relocated profiles, rotated logs, modified timestamps and different builds can produce inconclusive results. It reads no browser data. **Do not publish any original marker file or raw log.** Review even aggregate output before sharing.
+| Output | Meaning |
+| --- | --- |
+| `main_logs_read` and `files_skipped` | Check coverage first. Logs can rotate and profiles can move. |
+| `distinct_start_times` | Number of distinct worker launch timestamps |
+| `marker_shape` | Whether the third marker has the expected single text property |
+| `within_10_seconds_of_start` | Whether the last write fell close to a launch, allowing one second for rounding |
+| `version_brackets_nearby_start` | Whether this build appears in the logs before and after that launch |
 
-## What remains unknown
+> [!WARNING]
+> Keep raw logs, marker files, cache entries and full request URLs private. The verifier prints counts and status fields. Review the output before sharing it.
 
-- No retained request/response pair established the exact status, response body, transmitted fields, recipient-side processing or retention period.
-- An HTTP success response is consistent with acceptance at the endpoint. It cannot prove that a particular backend process stored or used the report.
-- This case does not establish prevalence, a second accepted submission, or current behavior in later Claude versions.
+## Verify the Windows package
 
-The case summary is limited to product version, relative ordering, marker structure and public software digests. No private evidence file, device identifier, or digest of a user-specific file is distributed. An independent reader can verify the Windows program logic and repeat the local test on their own system. Original-machine observations remain the investigator's account.
+1. Find the **x64 MSIX** for **19.56994.1** in [Microsoft’s pinned WinGet manifest](https://github.com/microsoft/winget-pkgs/blob/86d906515a8f7529dbc9829b001687aac832ac98/manifests/a/Anthropic/Claude/19.56994.1/Anthropic.Claude.installer.yaml).
+2. Save the listed MSIX from `downloads.claude.ai` beside `verify.py` and `evidence.json`. Leave it unopened. No installation or downgrade is needed.
+3. Run the package check in PowerShell.
 
-## Reproducibility and credit
+```powershell
+py -3 -I -B .\verify.py --msix ".\Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.msix"
+```
 
-The interpretation of the third marker was previously described in the [Umber Finch check project](https://github.com/LayoutXML/Umber-Finch-check). The evidence here adds a Windows-specific timeline and traces the writer to the final POST in the historical x64 package. [Electron ASAR documentation](https://github.com/electron/asar) describes the archive format.
+The verifier checks the package, the stored binary, the view script and **11 byte offsets** in the reporter. It verified the original MSIX and rejected a test copy with one byte changed. These checks reproduce the code findings. The Windows timeline is a redacted account of one installation.
+
+<details>
+<summary><strong>Windows x64 package · file sizes and SHA-256 hashes</strong></summary>
+
+| Artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| Windows MSIX | 311,777,463 | `4a0068ff83d22f45d163aa0de7bc9213534926faab608f6babd741fc58641781` |
+| `AppxSignature.p7x` | 10,547 | `7bc9d25037469391fb7c1a205bdda9ab6a60cdd9b86917551807f719094e9250` |
+| `app/claude.exe` | 251,089,232 | `3383a519a11793d104b9fb9a2fdaf519dbf1f9f06e87dcf6f52a829078329236` |
+| `app/resources/app.asar` | 150,243,336 | `5b7dcb9855c227a423d7c5d255e4bd5d25aa8a9bc15b3307837b63a4c328d542` |
+| Reporter JavaScript | 9,696 | `dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c` |
+| `resources/umber-finch.bin` | 254,789 | `2cc5e41c52ae2337075a7d28574760d62bd96520db93f35fa37d55c605c0d2f1` |
+| `.vite/build/mainView.js` | 282,063 | `0faa35d8602fc081ea5119d304cb2cd87381667d7b2bc1a4086bbfa7ae5475f3` |
+
+WinGet publishes the first two digests. We calculated the others from the downloaded archive and verified the reporter, binary and view script against their ASAR integrity entries. A signature-block hash does not independently validate the certificate chain.
+
+</details>
+
+## Sources and scope
+
+[LayoutXML’s Umber Finch check](https://github.com/LayoutXML/Umber-Finch-check) documented the third marker. We traced the writer in the Windows build and compared it with the local timeline. [David Bellamy’s Sift investigation](https://github.com/DavidBellamy/claude-sift-beacon-evidence) informed the browser comparison.
+
+This case does not establish how often the check ran across other devices or how current Claude versions behave. No original private files or user-specific hashes are included.

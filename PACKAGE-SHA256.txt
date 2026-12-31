@@ -3,3 +3,5 @@
 3383a519a11793d104b9fb9a2fdaf519dbf1f9f06e87dcf6f52a829078329236  app/claude.exe
 5b7dcb9855c227a423d7c5d255e4bd5d25aa8a9bc15b3307837b63a4c328d542  app/resources/app.asar
 dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c  .vite/build/index.chunk-ck6djmjl.js
+2cc5e41c52ae2337075a7d28574760d62bd96520db93f35fa37d55c605c0d2f1  resources/umber-finch.bin
+0faa35d8602fc081ea5119d304cb2cd87381667d7b2bc1a4086bbfa7ae5475f3  .vite/build/mainView.js

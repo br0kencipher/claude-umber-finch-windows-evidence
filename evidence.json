@@ -42,7 +42,21 @@
       "report_request_stage": 9385,
       "success_check": 9452,
       "invoke_callback": 9462
-    }
+    },
+    "archive_members": [
+      {
+        "path": "resources/umber-finch.bin",
+        "size_bytes": 254789,
+        "sha256": "2cc5e41c52ae2337075a7d28574760d62bd96520db93f35fa37d55c605c0d2f1",
+        "description": "Packaged device-check resource. Inspected as stored. No decryption or execution."
+      },
+      {
+        "path": ".vite/build/mainView.js",
+        "size_bytes": 282063,
+        "sha256": "0faa35d8602fc081ea5119d304cb2cd87381667d7b2bc1a4086bbfa7ae5475f3",
+        "description": "Desktop view script containing a Web Bluetooth device request, GATT connect call and Hardware Buddy references."
+      }
+    ]
   },
   "local_observations": {
     "scope": "Derived summary, no raw client files. Times relative to the first worker line. Whole-second log resolution.",
@@ -57,5 +71,55 @@
     "second_start": "a different day, close to an umber-finch.json write, no second acceptance inferred",
     "direct_response_in_logs_found": false,
     "server_receipt_available": false
+  },
+  "browser_observations": {
+    "scope": "Separate checks of Claude Desktop and the browser version of Claude on Windows. No browser data is read by verify.py.",
+    "desktop": {
+      "host": "s-cdn.anthropic.com",
+      "source": "Chromium Network Persistent State",
+      "observation": "One HTTPS record with positive round-trip timing. The Desktop HTTP cache was locked during the inspection.",
+      "limit": "No request path or query fields were established from that record."
+    },
+    "chrome": {
+      "source": "HTTP cache",
+      "selection": "Two responses for /s.js. One entry had claude.ai in both the top-level and current-frame site fields.",
+      "resource": "https://s-cdn.anthropic.com/s.js",
+      "status": 200,
+      "decoded_size_bytes": 58420,
+      "decoded_sha256": "f3eca28af55db0ed9921bf3151e1a07b3b43684b50154ef507dcc9e4b57f0b7c",
+      "limit": "This establishes the contents of a script response. No Sift image beacon was recovered from the active Chrome HTTP index."
+    },
+    "edge": {
+      "source": "Chromium JavaScript code cache",
+      "resource": "https://s-cdn.anthropic.com/js/s-122.js",
+      "site": "claude.ai",
+      "limit": "A code cache key was visible. The HTTP cache index was locked. No response body or status was attributed to this key."
+    },
+    "firefox": {
+      "source": "Firefox cache2",
+      "observation": "No target Sift URL was present in the readable cache keys.",
+      "limit": "Cache absence cannot rule out prior requests."
+    },
+    "reference": {
+      "repository": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "artifact": "2fc9766c30157916_0",
+      "raw_cache_file_sha256": "6c5d32245caddeb4190a95ea18685689c6baebcce3290d45fe22eb02c75ebd5f",
+      "decoded_script_sha256": "f3eca28af55db0ed9921bf3151e1a07b3b43684b50154ef507dcc9e4b57f0b7c",
+      "interpretation": "The decompressed script bytes yielded the same SHA-256 as the Windows Chrome response. This does not transfer the other system's beacon evidence to this case."
+    }
+  },
+  "bluetooth_review": {
+    "package_version": "19.56994.1.0",
+    "main_view_tokens": {
+      "bluetooth_request_device": 1,
+      "gatt_connect": 1
+    },
+    "reporter_bluetooth_literal_count": 0,
+    "interpretation": "The historical view script contains Bluetooth calls near Buddy references. These are static observations. They do not establish a scan, pairing, connection or transmission by Umber Finch.",
+    "independent_capability_reference": "https://symbolic.software/blog/2026-12-29-umber-finch/",
+    "documented_separate_feature": "https://github.com/anthropics/claude-desktop-buddy/blob/main/REFERENCE.md",
+    "source_limits": "Independent research describes a controller-presence check. This does not establish that this build invoked it or sent the result.",
+    "local_log_review": "No Bluetooth or Hardware Buddy markers in 32 reviewed Claude logs. The available Windows event history did not establish coverage for the two worker starts.",
+    "later_build": "The examined 20.3155.2 application and web archives did not list umber-finch.bin. This observation is specific to that installation."
   }
 }
