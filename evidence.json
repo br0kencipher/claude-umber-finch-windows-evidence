@@ -1,0 +1,61 @@
+{
+  "scope": "Claude Desktop for Windows x64 / MSIX / one installation",
+  "claim": "Strong client-side evidence of a successful HTTP response to an Umber Finch report. No server-side confirmation of storage or processing.",
+  "public_package": {
+    "identity": "Anthropic.Claude",
+    "package_version": "19.56994.1.0",
+    "winget_manifest": "https://github.com/microsoft/winget-pkgs/blob/86d906515a8f7529dbc9829b001687aac832ac98/manifests/a/Anthropic/Claude/19.56994.1/Anthropic.Claude.installer.yaml",
+    "publisher_url": "https://downloads.claude.ai/releases/win32/x64/19.56994.1/Claude-2725f49e33ce3f892f8eaae5d66e86c1209260b5.msix",
+    "size_bytes": 311777463,
+    "sha256": "4a0068ff83d22f45d163aa0de7bc9213534926faab608f6babd741fc58641781",
+    "members": [
+      {
+        "path": "AppxSignature.p7x",
+        "sha256": "7bc9d25037469391fb7c1a205bdda9ab6a60cdd9b86917551807f719094e9250"
+      },
+      {
+        "path": "app/claude.exe",
+        "sha256": "3383a519a11793d104b9fb9a2fdaf519dbf1f9f06e87dcf6f52a829078329236"
+      },
+      {
+        "path": "app/resources/app.asar",
+        "size_bytes": 150243336,
+        "sha256": "5b7dcb9855c227a423d7c5d255e4bd5d25aa8a9bc15b3307837b63a4c328d542"
+      }
+    ],
+    "reporter": {
+      "path": ".vite/build/index.chunk-ck6djmjl.js",
+      "offset_in_asar": 23814817,
+      "size_bytes": 9696,
+      "sha256": "dda7d23299b028b99759dfb619b2d3eae27be3bf67e80df1dc6ca4feb6a6647c"
+    },
+    "byte_offsets": "Zero-based, within the unmodified reporter JS member",
+    "anchors": {
+      "marker_name": 3855,
+      "read_stored_value": 4009,
+      "assign_store_in_callback": 4158,
+      "fetch_call": 8161,
+      "route_suffix": 8226,
+      "first_request_stage": 8458,
+      "callback_binding": 8740,
+      "marker_helper_call": 8767,
+      "report_request_stage": 9385,
+      "success_check": 9452,
+      "invoke_callback": 9462
+    }
+  },
+  "local_observations": {
+    "scope": "Derived summary, no raw client files. Times relative to the first worker line. Whole-second log resolution.",
+    "distinct_worker_starts": 2,
+    "reported_component": "[umber-finch] worker forked",
+    "version_in_log_before_and_after_first_start": "19.56994.1.0",
+    "before_window": "within 1 minute",
+    "after_window": "within 5 minutes",
+    "marker": "umber-finch-3.json",
+    "shape": "one property named a with a nonempty string",
+    "marker_created_and_written": "about 3 seconds after the first start",
+    "second_start": "a different day, close to an umber-finch.json write, no second acceptance inferred",
+    "direct_response_in_logs_found": false,
+    "server_receipt_available": false
+  }
+}
